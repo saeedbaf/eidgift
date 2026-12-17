@@ -1,117 +1,5 @@
-const females = ["سارة", "حفصة", "الهام","دولي","إسراة","آية","آلاء","سحر","اماني","امال","ستي نور","ستي عائشة","هند","منال باكريم","منال بافرط","عائشة","خديجة"];
-
-const males = [
-  "فيصل بافرط",
-  "يوسف",
-  "الشيخ سعيد",
-  "الشيخ عثمان",
-  "سعيد باطرفي",
-  "عمر بافرط",
-  "محمد باطرفي",
-  "خالد الزامل",
-  "عثمان هاني",
-  "هاني",
-  "عبدالله",
-  "علي",
-  "عمر هاني",
-  "هشام",
-  "عيسى",
-  "أميه",
-  "وليد",
-  "حسين",
-  "حسن",
-  "معتصم",
-  "عبدالرحمن",
-  "موفق"
-];
-
-const codes = {
-  "سارة": "482931",
-  "حفصة": "090517",
-  "الهام": "673204",
-  "دولي": "118902",
-  "إسراة": "999001",
-  "آية": "034785",
-  "آلاء": "560498",
-  "سحر": "771234",
-  "اماني": "020469",
-  "امال": "451090",
-  "ستي نور": "888888",
-  "ستي عائشة": "000123",
-  "هند": "392001",
-  "منال باكريم": "074015",
-  "منال بافرط": "615902",
-  "عائشة": "299403",
-  "خديجة": "958274",
- "فيصل بافرط": "834560",
-  "يوسف": "470291",
-  "الشيخ سعيد": "069102",
-  "الشيخ عثمان": "503847",
-  "سعيد باطرفي": "077701",
-  "عمر بافرط": "918345",
-  "محمد باطرفي": "360004",
-  "خالد الزامل": "084592",
-  "عثمان هاني": "222222",
-  "هاني": "999999",
-  "عبدالله": "134680",
-  "علي": "576300",
-  "عمر هاني": "090814",
-  "هشام": "410975",
-  "عيسى": "660021",
-  "أميه": "285004",
-  "وليد": "731999",
-  "حسين": "050123",
-  "حسن": "870450",
-  "معتصم": "194876",
-  "عبدالرحمن": "642718",
-  "موفق":"528394"
-};
-
-// 🔒 FIXED ASSIGNMENTS
-const femaleAssignments = {
-  "سارة": "ستي عايشة",
-  "حفصة": "آية",
-  "الهام": "سارة",
-  "دولي": "ستي نور",
-  "إسراة": "سحر",
-  "آية": "حفصة",
-  "آلاء": "منال باكريم",
-  "سحر": "دولي",
-  "اماني": "آلاء",
-  "امال": "خديجة",
-  "ستي نور": "هند",
-  "ستي عائشة": "امال",
-  "هند": "إسراة",
-  "منال باكريم": "منال بافرط",
-  "منال بافرط": "الهام",
-  "عائشة": "اماني",
-  "خديجة": "عائشة",
-};
-
-const maleAssignments = {
-  "فيصل بافرط": "هشام",
-  "يوسف": "أميه",
-  "الشيخ سعيد": "معتصم",
-  "الشيخ عثمان": "هاني",
-  "سعيد باطرفي":"عبدالله",
-  "عمر بافرط": "عبدالرحمن",
-  "محمد باطرفي": "عيسى",
-  "خالد الزامل": "محمد باطرفي",
-  "عثمان هاني": "موفق",
-  "هاني": "الشيخ سعيد",
-  "عبدالله": "خالد الزامل",
-  "علي": "حسين",
-  "عمر هاني":   "عثمان هاني",
-  "هشام": "الشيخ عثمان",
-  "عيسى": "عمر هاني",
-  "أميه": "يوسف",
-  "وليد": "علي",
-  "حسين": "سعيد باطرفي",
-  "حسن": "وليد",
-  "معتصم": "حسن",
-  "عبدالرحمن": "فيصل بافرط",
-  "موفق": "عمر بافرط"
-};
+// Assignments live in data.js, each one encrypted with that person's code.
+// The codes themselves are not stored anywhere on the site.
 
 let currentGender = "";
 
@@ -126,9 +14,7 @@ function selectGender(gender) {
   document.getElementById("error").textContent = "";
   document.getElementById("codeInput").value = "";
 
-  const group = gender === "female" ? females : males;
-
-  group.forEach(name => {
+  GIFT_DATA.groups[gender].forEach(name => {
     const option = document.createElement("option");
     option.value = name;
     option.textContent = name;
@@ -136,27 +22,63 @@ function selectGender(gender) {
   });
 }
 
-function revealAssignment() {
-  const name = document.getElementById("nameDropdown").value;
-  const enteredCode = document.getElementById("codeInput").value;
-  const error = document.getElementById("error");
+function fromB64(s) {
+  return Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+}
 
-  if (enteredCode !== codes[name]) {
-    error.textContent = "Incorrect code ❌";
+async function decryptRecipient(entry, code) {
+  const base = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: fromB64(entry.s), iterations: GIFT_DATA.iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: fromB64(entry.i) }, key, fromB64(entry.c));
+  return new TextDecoder().decode(plain).replace(/\0+$/, "");
+}
+
+async function revealAssignment(event) {
+  if (event) event.preventDefault();
+
+  const name = document.getElementById("nameDropdown").value;
+  const code = document.getElementById("codeInput").value.trim();
+  const error = document.getElementById("error");
+  const button = document.getElementById("continueBtn");
+
+  if (!/^\d{6}$/.test(code)) {
+    error.textContent = "الرمز يجب أن يكون 6 أرقام";
     return;
   }
 
-  const assignments =
-    currentGender === "female" ? femaleAssignments : maleAssignments;
+  error.textContent = "جارٍ التحقق...";
+  button.disabled = true;
+
+  let recipient;
+  try {
+    recipient = await decryptRecipient(GIFT_DATA.entries[name], code);
+  } catch (e) {
+    error.textContent = "الرمز غير صحيح ❌";
+    button.disabled = false;
+    return;
+  }
+
+  button.disabled = false;
+  error.textContent = "";
 
   document.getElementById("nameSection").classList.add("hidden");
   document.getElementById("resultSection").classList.remove("hidden");
 
-  document.getElementById("resultText").innerHTML =
-    ` ${name} حتهدي <strong>${assignments[name]}</strong> `;
+  const result = document.getElementById("resultText");
+  result.textContent = `${name} حتهدي `;
+  const strong = document.createElement("strong");
+  strong.textContent = recipient;
+  result.appendChild(strong);
 }
 
 function reset() {
   document.getElementById("resultSection").classList.add("hidden");
+  document.getElementById("nameSection").classList.add("hidden");
   document.getElementById("genderSection").classList.remove("hidden");
+  document.getElementById("codeInput").value = "";
+  document.getElementById("error").textContent = "";
 }
