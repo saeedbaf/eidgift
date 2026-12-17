@@ -1,39 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>هدية العيد</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1> هدية العيد</h1>
+    <h1>هدية العيد</h1>
 
-    <!-- Gender -->
+    <!-- Group -->
     <div id="genderSection">
-      <p>: اختر مجموعتك</p>
-      <button onclick="selectGender('female')">النساء</button>
-      <button onclick="selectGender('male')">الرجال</button>
+      <p>اختر مجموعتك:</p>
+      <button type="button" onclick="selectGender('female')">النساء</button>
+      <button type="button" onclick="selectGender('male')">الرجال</button>
     </div>
 
-    <!-- Name -->
-    <div id="nameSection" class="hidden">
-      <p>: اختر اسمك</p>
+    <!-- Name + code -->
+    <form id="nameSection" class="hidden" onsubmit="revealAssignment(event)">
+      <p>اختر اسمك:</p>
       <select id="nameDropdown"></select>
       <br><br>
-      <input type="password" id="codeInput" placeholder="أدخل الرمز المكون من 6 أرقام">
+      <input type="password" id="codeInput" inputmode="numeric" autocomplete="off"
+             maxlength="6" placeholder="أدخل الرمز المكون من 6 أرقام">
       <br>
-      <button onclick="revealAssignment()">Continue</button>
+      <button type="submit" id="continueBtn">متابعة</button>
+      <button type="button" onclick="reset()">رجوع</button>
       <p id="error" class="error"></p>
-    </div>
+    </form>
 
     <!-- Result -->
     <div id="resultSection" class="hidden">
       <p id="resultText"></p>
-      <button onclick="reset()">البدء من جديد</button>
+      <button type="button" onclick="reset()">البدء من جديد</button>
     </div>
   </div>
 
+  <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
