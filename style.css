@@ -1,17 +1,24 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
+  padding: 16px;
   font-family: Arial, sans-serif;
   background: #f2f2f2;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .container {
   background: white;
   padding: 25px;
   border-radius: 10px;
-  width: 360px;
+  width: 100%;
+  max-width: 360px;
   text-align: center;
 }
 
@@ -19,11 +26,18 @@ button {
   padding: 10px 15px;
   margin: 8px;
   cursor: pointer;
+  font-size: 16px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 select, input {
   padding: 8px;
   width: 80%;
+  font-size: 16px; /* 16px stops iPhones zooming in on tap */
 }
 
 .hidden {
@@ -33,6 +47,7 @@ select, input {
 #error {
   color: red;
   font-size: 14px;
+  min-height: 1em;
 }
 
 #resultText {
