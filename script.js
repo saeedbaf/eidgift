@@ -9,7 +9,6 @@ function selectGender(gender) {
   document.getElementById("genderSection").classList.add("hidden");
   document.getElementById("nameSection").classList.remove("hidden");
 
-  
   const dropdown = document.getElementById("nameDropdown");
   dropdown.innerHTML = "";
   document.getElementById("error").textContent = "";
@@ -76,7 +75,7 @@ async function revealAssignment(event) {
   result.appendChild(strong);
 }
 
-function reset() {
+function startOver() {
   document.getElementById("resultSection").classList.add("hidden");
   document.getElementById("nameSection").classList.add("hidden");
   document.getElementById("genderSection").classList.remove("hidden");

@@ -8,8 +8,6 @@
 </head>
 <body>
   <div class="container">
-
-    
     <h1>هدية العيد</h1>
 
     <!-- Group -->
@@ -28,14 +26,14 @@
              maxlength="6" placeholder="أدخل الرمز المكون من 6 أرقام">
       <br>
       <button type="submit" id="continueBtn">متابعة</button>
-      <button type="button" onclick="reset()">رجوع</button>
+      <button type="button" onclick="startOver()">رجوع</button>
       <p id="error" class="error"></p>
     </form>
 
     <!-- Result -->
     <div id="resultSection" class="hidden">
       <p id="resultText"></p>
-      <button type="button" onclick="reset()">البدء من جديد</button>
+      <button type="button" onclick="startOver()">البدء من جديد</button>
     </div>
   </div>
 
