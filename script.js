@@ -9,6 +9,7 @@ function selectGender(gender) {
   document.getElementById("genderSection").classList.add("hidden");
   document.getElementById("nameSection").classList.remove("hidden");
 
+  
   const dropdown = document.getElementById("nameDropdown");
   dropdown.innerHTML = "";
   document.getElementById("error").textContent = "";
